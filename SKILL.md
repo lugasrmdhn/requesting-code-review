@@ -29,6 +29,8 @@ BASE_SHA=$(git rev-parse HEAD~1)  # or: git merge-base origin/main HEAD
 HEAD_SHA=$(git rev-parse HEAD)
 ```
 
+Confirm the range is real before dispatching: `git diff --stat $BASE_SHA..$HEAD_SHA` must be non-empty. An empty range means the SHAs are wrong (or there is nothing to review) — stop and find the right commits instead of dispatching a reviewer onto nothing.
+
 **2. Dispatch code reviewer subagent:**
 
 Dispatch a `general-purpose` subagent, filling the template at [code-reviewer.md](code-reviewer.md)
@@ -44,6 +46,7 @@ Dispatch a `general-purpose` subagent, filling the template at [code-reviewer.md
 - Fix Important issues before proceeding
 - Note Minor issues for later
 - Push back if reviewer is wrong (with reasoning)
+- After fixing, re-run the tests that cover the change and confirm they pass before proceeding; a fix is not verified because the edit was made
 
 ## Example
 
@@ -93,3 +96,9 @@ You: [Fix progress indicators]
 - Request clarification
 
 See template at: [code-reviewer.md](code-reviewer.md)
+
+## House adaptation — how lugas works
+
+- A review verdict is not proof. Before you report a task done to lugas, verify the end state yourself: the diff exists, the fixes landed, and the relevant tests pass on a fresh run.
+- Report briefly in casual Indonesian: what was reviewed, what the reviewer found, what you fixed, what remains.
+- Finish one task's review-and-fix loop before starting the next task.
